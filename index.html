@@ -1,0 +1,259 @@
+I cleaned up the layout for mobile and accessibility, added navigation, and placed the PDF viewer inside the page. Replace the marked email and education placeholders, and keep project or software claims only if they accurately describe your experience.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Portfolio of Furba Anil Tmg, featuring civil engineering skills and selected project work."
+  >
+  <title>Furba Anil Tmg | Civil Engineering Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102a43;
+      --blue: #1e4e79;
+      --muted: #52606d;
+      --page: #f3f6f9;
+      --line: #d9e2ec;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: #243b53;
+      font: 16px/1.65 Arial, sans-serif;
+    }
+
+    a { color: var(--blue); }
+    a:focus-visible { outline: 3px solid #f0b429; outline-offset: 3px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 8px 12px;
+      background: var(--white);
+    }
+
+    .skip-link:focus { left: 12px; z-index: 1; }
+
+    .container {
+      width: min(900px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      margin-top: 24px;
+      padding: 36px 24px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+    }
+
+    header h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 2.7rem); }
+    header p { margin: 4px 0; color: #d9eaf7; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 20px;
+      padding: 14px 0;
+    }
+
+    nav a { font-weight: bold; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+
+    main { padding: 8px 0; }
+
+    section {
+      margin: 16px 0;
+      padding: 22px 24px;
+      border: 1px solid #edf1f5;
+      border-radius: 10px;
+      background: var(--white);
+      box-shadow: 0 2px 8px rgb(16 42 67 / 5%);
+    }
+
+    h2 {
+      margin-top: 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line);
+      color: var(--blue);
+      font-size: 1.4rem;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skills span {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #e8f0f8;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .project {
+      margin: 14px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .project h3 { margin: 0 0 4px; color: var(--navy); }
+    .project p { margin: 8px 0; }
+    .meta { color: var(--muted); font-size: 0.92rem; }
+    .pdf-viewer { width: 100%; height: 600px; border: 1px solid var(--line); }
+
+    footer {
+      padding: 20px 0 28px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header { margin-top: 12px; padding: 28px 18px; }
+      section { padding: 18px; }
+      .pdf-viewer { height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="container">
+    <header>
+      <h1>Furba Anil Tmg</h1>
+      <p>Civil Engineer | Structural Design, Estimation &amp; Site Supervision</p>
+      <p><!-- Replace with your real professional email and location -->
+        YOUR_EMAIL@example.com | Your City, Country
+      </p>
+    </header>
+
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <main id="main">
+      <section id="about">
+        <h2>About Me</h2>
+        <p>
+          Civil engineering professional with skills in structural analysis,
+          CAD drafting, quantity estimation, and site supervision. Interested
+          in contributing to residential and infrastructure projects.
+        </p>
+      </section>
+
+      <section id="skills">
+        <h2>Technical Skills &amp; Software</h2>
+        <div class="skills">
+          <span>AutoCAD</span>
+          <span>Civil 3D</span>
+          <span>Revit</span>
+          <span>STAAD.Pro</span>
+          <span>ETABS</span>
+          <span>MS Excel (BOQ)</span>
+          <span>Quantity Estimation</span>
+          <span>Surveying</span>
+          <span>RCC &amp; Steel Design</span>
+          <span>Site Supervision</span>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Selected Projects</h2>
+
+        <article class="project">
+          <h3>G+3 Residential RCC Building Design</h3>
+          <p class="meta">Structural Design | AutoCAD, STAAD.Pro / ETABS</p>
+          <ul>
+            <li>Modeled and analyzed beams, columns, and slabs under dead, live, and seismic loads.</li>
+            <li>Prepared reinforcement detailing drawings and structural schedules.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <h3>Road Geometric Design &amp; Drainage Layout</h3>
+          <p class="meta">Infrastructure Design | Civil 3D, AutoCAD</p>
+          <ul>
+            <li>Designed alignment, cross-sections, and storm-water drainage for a local road section.</li>
+            <li>Calculated earthwork quantities and prepared plan-and-profile drawings.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <h3>Building Quantity Estimation &amp; BOQ</h3>
+          <p class="meta">Estimation &amp; Costing | MS Excel, AutoCAD</p>
+          <ul>
+            <li>Measured concrete, steel, brickwork, and finishing quantities from project drawings.</li>
+            <li>Prepared an itemized Bill of Quantities (BOQ) and cost estimate.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="portfolio">
+        <h2>Project Portfolio PDF</h2>
+        <p>
+          <a href="./ArchiSet.pdf" target="_blank" rel="noopener noreferrer">
+            Open or download the portfolio PDF
+          </a>
+        </p>
+        <iframe
+          class="pdf-viewer"
+          src="./ArchiSet.pdf"
+          title="Civil engineering portfolio PDF"
+          loading="lazy"
+        >
+          <p>
+            Your browser cannot display the PDF.
+            <a href="./ArchiSet.pdf">Download the portfolio PDF</a>.
+          </p>
+        </iframe>
+      </section>
+
+      <section id="education">
+        <h2>Education &amp; Certifications</h2>
+        <ul>
+          <li><strong>Your degree or diploma</strong> — Institute or university, graduation year</li>
+          <li>Add relevant certifications, training, or safety qualifications.</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>
+          <a href="https://github.com/FURBATMG" target="_blank" rel="noopener noreferrer">
+            GitHub: github.com/FURBATMG
+          </a><br>
+          Email: <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a><br>
+          LinkedIn: Add your profile link if you have one.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Furba Anil Tmg — Civil Engineering Portfolio
+    </footer>
+  </div>
+</body>
+</html>
+```
+
+Keep `ArchiSet.pdf` in the same folder as this HTML file, or update both PDF links to its correct location.
